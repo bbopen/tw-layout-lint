@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here. The format is loosely based on [Keep a Changelog](https://keepachangelog.com), and the project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+- Add the optional `tw-layout-lint/browser` entry with `measureLayout()` for per-target rendered geometry and overflow behavior on both axes.
+- Accept `min-w-0` and `min-h-0` in both modes, with generated runtime CSS and descriptions.
+- Add Chromium checks using compiled Tailwind CSS for responsive overflow, long flex content, clipping and scrolling.
+- Document the boundary between class validity and rendered usability, and remove the fixed retry count from the agent recipe.
+
 ## [0.1.1] — 2026-09-22
 
 Dependency refresh for the package, demo, and CI. No public API changes.

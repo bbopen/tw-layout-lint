@@ -50,6 +50,10 @@ describe("build artifact integrity", () => {
       "react/index.d.ts",
       "react/index.d.cts",
       "source.css",
+      "browser.js",
+      "browser.cjs",
+      "browser.d.ts",
+      "browser.d.cts",
     ];
     for (const f of expected) {
       const p = resolve(DIST, f);

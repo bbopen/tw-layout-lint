@@ -8,8 +8,8 @@ import { validate, describe } from "tw-layout-lint";
 const result = validate({
   container: { className: "@container/layout" },
   root: {
-    className: "grid grid-cols-(--ll-cols) gap-(--ll-gap) @max-md/layout:grid-cols-1",
-    style: { "--ll-cols": "minmax(320px, 1fr) 240px", "--ll-gap": "1rem" },
+    className: "grid grid-cols-(--ll-cols) gap-(--ll-gap) @max-xl/layout:grid-cols-1",
+    style: { "--ll-cols": "minmax(0, 1fr) 240px", "--ll-gap": "1rem" },
   },
   regions: {
     aside: { className: "@max-md/layout:hidden" },
@@ -104,7 +104,7 @@ Default mode is `runtime`. In runtime mode:
 
 - `cssVarPrefix` is fixed at `--ll-`.
 - `allowedContainerNames` is fixed at `["layout"]`.
-- Static numeric utilities (`gap-4`, `grid-cols-3`) are **rejected**. Use the canonical CSS-variable forms instead (`gap-(--ll-gap)`, `grid-cols-(--ll-cols)`).
+- Static numeric utilities (`gap-4`, `grid-cols-3`) are **rejected**, except `min-w-0` and `min-h-0` for intrinsic sizing and the existing responsive single-track collapse forms. Use the canonical CSS-variable forms instead (`gap-(--ll-gap)`, `grid-cols-(--ll-cols)`).
 - Arbitrary-value utilities (`grid-cols-[...]`) are **rejected**.
 - Arbitrary container breakpoints (`@max-[640px]/layout:`) are **rejected**.
 - The variant × utility cross-product is finite and matches the shipped `source.css`.
@@ -114,6 +114,25 @@ Build-time mode (opt-in) relaxes the value constraints — static numeric utilit
 ```ts
 validate(input, { mode: "build-time", allowedContainerNames: ["main"] });
 ```
+
+## Measure the rendered result
+
+`validate().ok` means the class input meets the layout grammar and, in runtime mode, has CSS coverage. It does not mean real content fits. The optional browser entry measures actual elements without adding React or browser globals to the core entry:
+
+```ts
+import { measureLayout } from "tw-layout-lint/browser";
+
+const measurements = measureLayout({
+  root: document.getElementById("layout-root"),
+  main: document.getElementById("layout-main"),
+});
+```
+
+Each measured target includes its bounding width/height and both axes: `client`, `scroll`, `excess`, computed `overflow`, and `behavior` (`fits`, `spills`, `clips`, or `scrolls`). An intentionally scrolling table is reported as scrolling. Missing, detached, and boxless elements return `measured: false` with a reason. No result is treated as approval or rejection.
+
+Call after content and fonts have loaded, then repeat at the actual panel widths, with long content and enlarged text. Use `min-w-0` on flex/grid children that need to shrink below their content width, and `min-h-0` in constrained vertical layouts. Neither utility fixes the content by itself: the host still chooses wrapping or scrolling.
+
+Measurements describe each element’s own box at that instant. They do not inspect ancestor clipping, overlap, focus order, contrast, or missing content. A `fits` result describes scroll geometry, including integer rounding by the browser; it is not an accessibility or visual review. See [the rendering workflow](./docs/rendering-workflow.md).
 
 ## Diagnostic catalog
 

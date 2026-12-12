@@ -224,8 +224,9 @@ Corrected:
 ```ts
 import { validate, describe } from "tw-layout-lint";
 
+const signal = run.abortSignal;
 let intent = generateIntent(userRequest);
-for (let attempt = 0; attempt < 3; attempt++) {
+while (!signal.aborted) {
   const r = validate(intent);
   if (r.ok) {
     const desc = describe(intent);
@@ -236,7 +237,7 @@ for (let attempt = 0; attempt < 3; attempt++) {
   // Targeted fix using diagnostic codes.
   intent = applyFixesByCode(intent, r.errors);
 }
-throw new Error("Could not produce valid intent in 3 attempts");
+throw signal.reason;
 ```
 
 For each diagnostic, read `code` and `pathText`. Common fixes:
@@ -257,3 +258,9 @@ For each diagnostic, read `code` and `pathText`. Common fixes:
 ## Round-trip with `describe()`
 
 After valid emission, call `describe(input)` and compare the plain-English summary against the user's request. If `describe()` says "two-column grid" but the user asked for three-column, the JSON has a child-order or template bug — fix without re-rendering anything.
+
+## Check the rendered content
+
+A valid class bundle can still overflow. After rendering with the host’s CSS and actual content, use `measureLayout` from `tw-layout-lint/browser` on the root and named region elements. Repeat at the widths where the host embeds the surface, including immediately around collapse breakpoints, and with long content and enlarged text. `spills` and `clips` locate geometry to inspect; `scrolls` may be intentional for a table. Missing or boxless targets have not been measured. The host owns the decision and the agent’s cancellation and account limits; this package imposes no retry count.
+
+`min-w-0` and `min-h-0` are accepted runtime utilities for intrinsic sizing. Pair them with the host’s wrapping or scrolling behavior when content needs it. Keep keyboard, contrast, light/dark and interaction checks in the host’s rendered journey. See [rendering workflow](../rendering-workflow.md).

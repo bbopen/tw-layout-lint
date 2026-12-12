@@ -152,6 +152,10 @@ function describeBaseToken(
     case "gap-x":
     case "gap-y":
       return describeGap(p, target);
+    case "min-w-0":
+      return "minimum width 0";
+    case "min-h-0":
+      return "minimum height 0";
     case "min-w":
     case "min-h":
     case "max-w":

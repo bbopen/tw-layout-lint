@@ -128,6 +128,8 @@ export const VARIANT_REQUIRED_NUMERIC_UTILS: ReadonlySet<string> = new Set([
   "grid-rows-1",
 ]);
 
+export const INTRINSIC_SIZING_UTILS: ReadonlySet<string> = new Set(["min-w-0", "min-h-0"]);
+
 /**
  * Static enum utilities accepted in both modes (subject to the
  * variant-required rule for VARIANT_REQUIRED_NUMERIC_UTILS).
@@ -138,6 +140,7 @@ export const STATIC_ENUM_UTILS: ReadonlySet<string> = new Set([
   ...GRID_AUTO_UTILS,
   ...ALIGNMENT_UTILS,
   ...ORDER_KEYWORD_UTILS,
+  ...INTRINSIC_SIZING_UTILS,
   ...VARIANT_REQUIRED_NUMERIC_UTILS,
 ]);
 

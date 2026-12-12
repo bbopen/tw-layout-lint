@@ -88,7 +88,9 @@ cat > src/main.tsx <<'EOF'
 import { createRoot } from "react-dom/client";
 import { validate, describe, validateOrThrow, LayoutLintError } from "tw-layout-lint";
 import { SlotLayout } from "tw-layout-lint/react";
+import { measureLayout } from "tw-layout-lint/browser";
 import "./index.css";
+if (measureLayout({ missing: null })[0]?.measured !== false) throw new Error("measurement failed");
 const r = validate({ root: { className: "flex" } });
 if (!r.ok) throw new Error("validate failed");
 const d = describe({ root: { className: "flex" } });
@@ -139,6 +141,8 @@ REQUIRED=(
   'grid-cols-\\(--ll-cols\\)'
   '\\@max-md\\/layout\\:hidden'
   '\\@max-md\\/layout\\:grid-cols-1'
+  '\.min-w-0'
+  '\.min-h-0'
   '\.flex'
   'gap-\\(--ll-gap\\)'
 )
