@@ -6,6 +6,7 @@
 
 import {
   CONTAINER_BREAKPOINTS,
+  INTRINSIC_SIZING_UTILS,
   RUNTIME_VARIANT_BEARING_STATIC,
   RUNTIME_VARIANT_BEARING_CSS_VAR,
 } from "./allowlist.js";
@@ -62,6 +63,9 @@ export function generateSourceCss(containerName: string = DEFAULT_CONTAINER_NAME
   lines.push(
     `@source inline("justify-self-auto justify-self-start justify-self-center justify-self-end justify-self-stretch");`,
   );
+  lines.push("");
+
+  lines.push(`@source inline("${[...INTRINSIC_SIZING_UTILS].join(" ")}");`);
   lines.push("");
 
   lines.push(`/* unprefixed order */`);
@@ -142,6 +146,7 @@ export function enumerateRuntimeAllowedClasses(
     "grow-0",
     "shrink",
     "shrink-0",
+    ...INTRINSIC_SIZING_UTILS,
     "auto-cols-auto",
     "auto-cols-min",
     "auto-cols-max",
